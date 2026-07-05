@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Perception Study</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section id="welcome" class="panel">
+      <h1>Audio Perception Study</h1>
+      <p>You will listen to 30 short speech clips. Please use headphones in a quiet environment. Judge each clip independently; there are no right or wrong answers.</p>
+      <label for="participant">Participant code</label>
+      <input id="participant" type="text" maxlength="24" autocomplete="off" placeholder="e.g. P01">
+      <label class="consent"><input id="consent" type="checkbox"> I am at least 18 years old and voluntarily agree to participate. No identifying information is collected.</label>
+      <button id="start" type="button">Start</button>
+      <p id="welcome-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="trial" class="panel" hidden>
+      <header>
+        <span id="progress">1 / 30</span>
+        <progress id="progress-bar" max="30" value="1"></progress>
+      </header>
+      <audio id="audio" controls preload="auto"></audio>
+
+      <fieldset>
+        <legend>Does this clip contain noticeable or suspicious processing artifacts?</legend>
+        <label><input type="radio" name="suspicious" value="yes"> Yes</label>
+        <label><input type="radio" name="suspicious" value="no"> No</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Rate the overall audio quality.</legend>
+        <div class="scale">
+          <label><input type="radio" name="quality" value="1">1<br><small>Very poor</small></label>
+          <label><input type="radio" name="quality" value="2">2</label>
+          <label><input type="radio" name="quality" value="3">3</label>
+          <label><input type="radio" name="quality" value="4">4</label>
+          <label><input type="radio" name="quality" value="5">5<br><small>Excellent</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Is the spoken content intelligible?</legend>
+        <label><input type="radio" name="intelligible" value="yes"> Yes</label>
+        <label><input type="radio" name="intelligible" value="no"> No</label>
+      </fieldset>
+
+      <button id="next" type="button">Next</button>
+      <p id="trial-error" class="error" role="alert"></p>
+    </section>
+
+    <section id="complete" class="panel" hidden>
+      <h1>Complete</h1>
+      <p>Thank you. Export the response file and send it to the study coordinator.</p>
+      <button id="download" type="button">Export CSV</button>
+    </section>
+  </main>
+  <script src="stimuli.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>
